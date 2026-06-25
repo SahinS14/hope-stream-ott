@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gift Cards — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+  <link rel="stylesheet" href="../css/plans.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body>
+  <div id="layoutNav"></div>
+
+  <main class="plans-page">
+    <h1>Give the gift of Hope Stream</h1>
+    <p class="sub">Send a digital gift card by email. The recipient can apply it to any plan.</p>
+
+    <!-- API: POST /api/giftcards/purchase -> { value, recipientEmail, message, deliverOn } -->
+    <div class="gc-grid">
+      <div class="gc-card">
+        <div class="gc-label">Gift card</div>
+        <div class="gc-amt">₹500</div>
+        <div class="gc-logo">HOPE</div>
+      </div>
+      <div class="gc-card">
+        <div class="gc-label">Gift card</div>
+        <div class="gc-amt">₹1,000</div>
+        <div class="gc-logo">HOPE</div>
+      </div>
+      <div class="gc-card">
+        <div class="gc-label">Gift card</div>
+        <div class="gc-amt">₹2,500</div>
+        <div class="gc-logo">HOPE</div>
+      </div>
+      <div class="gc-card">
+        <div class="gc-label">Gift card</div>
+        <div class="gc-amt">₹5,000</div>
+        <div class="gc-logo">HOPE</div>
+      </div>
+    </div>
+
+    <div style="max-width:600px;margin:40px auto 0;">
+      <h2 style="font-size:22px;color:#fff;font-weight:400;margin:0 0 14px;">Send a gift</h2>
+      <div class="card-form">
+        <div class="full"><label>Recipient name</label><input type="text" placeholder="Their name" /></div>
+        <div class="full"><label>Recipient email</label><input type="email" placeholder="them@example.com" /></div>
+        <div><label>Amount</label><input type="text" value="₹1,000" /></div>
+        <div><label>Deliver on</label><input type="date" /></div>
+        <div class="full"><label>Personal message (optional)</label><input type="text" placeholder="Happy birthday!" /></div>
+      </div>
+      <button class="btn-solid" style="margin-top:18px;">Purchase Gift Card</button>
+    </div>
+
+    <p style="margin-top:30px;color:#8a8a8a;font-size:13px;text-align:center;">
+      Have a card already? <a href="redeem.html" style="color:var(--brand);">Redeem it here</a>.
+    </p>
+  </main>
+
+  <div id="layoutFooter"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>renderNav("home","../"); renderFooter("../");</script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

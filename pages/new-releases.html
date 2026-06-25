@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>New & Popular — Hope Stream</title>
+  <meta name="description" content="The newest movies, series and originals on Hope Stream — refreshed every week." />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/home.css" />
+  <link rel="stylesheet" href="../css/browse.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body>
+  <!-- SECTION: Top nav -->
+  <div id="layoutNav"></div>
+
+  <!-- SECTION: Heading -->
+  <header class="page-head">
+    <div>
+      <h1 class="page-head__title">New &amp; Popular</h1>
+      <p class="page-head__sub">Just arrived, plus what everyone is watching right now.</p>
+    </div>
+    <select class="filter-select" id="sort" aria-label="Sort by">
+      <option value="new">Newest first</option>
+      <option value="suggested">Most watched</option>
+      <option value="az">A–Z</option>
+    </select>
+  </header>
+
+  <!-- SECTION: Time filters — API: GET /api/new-releases?window= -->
+  <div class="filters">
+    <button class="filter-pill is-active" data-genre="all">This Week</button>
+    <button class="filter-pill" data-genre="drama">Coming Soon</button>
+    <button class="filter-pill" data-genre="thriller">Top 10</button>
+    <button class="filter-pill" data-genre="documentary">Worth the Wait</button>
+  </div>
+
+  <!-- SECTION: Grid -->
+  <main class="poster-grid" id="grid"></main>
+
+  <!-- SECTION: Footer -->
+  <div id="layoutFooter"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/browse.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderNav("new", "../");
+      renderFooter("../");
+      const items = [].concat(NEW_RELEASES, ORIGINALS.slice(0,4), TRENDING.slice(0,4));
+      renderGrid(items);
+      wireFilters(items);
+    });
+  </script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

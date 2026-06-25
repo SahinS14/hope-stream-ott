@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cookie Preferences — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/marketing.css" />
+  <link rel="stylesheet" href="../css/plans.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body>
+  <div id="layoutNav"></div>
+
+  <article class="legal-page">
+    <h1>Cookie Preferences</h1>
+    <p class="updated">Manage how Hope Stream uses cookies on this device.</p>
+
+    <p>Cookies and similar technologies help us provide our service, personalise content, measure performance, and prevent fraud. You can change your choices at any time on this page.</p>
+
+    <!-- API: PUT /api/me/cookie-preferences -->
+    <div style="display:flex;flex-direction:column;gap:12px;margin:24px 0;">
+      <div class="pm-card">
+        <div style="flex:1;">
+          <div class="pm-title">Strictly necessary</div>
+          <div class="pm-meta">Required for sign-in, security and core playback. Always on.</div>
+        </div>
+        <label class="pm-meta">Always active</label>
+      </div>
+
+      <div class="pm-card">
+        <div style="flex:1;">
+          <div class="pm-title">Performance &amp; analytics</div>
+          <div class="pm-meta">Helps us understand how members use the service so we can improve it.</div>
+        </div>
+        <label style="position:relative;display:inline-block;width:48px;height:26px;">
+          <input type="checkbox" checked style="opacity:0;width:0;height:0;peer;">
+          <span style="position:absolute;inset:0;background:var(--brand);border-radius:13px;cursor:pointer;">
+            <span style="position:absolute;top:3px;right:3px;width:20px;height:20px;background:#fff;border-radius:50%;"></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="pm-card">
+        <div style="flex:1;">
+          <div class="pm-title">Functional</div>
+          <div class="pm-meta">Remembers your language, profile, and playback preferences.</div>
+        </div>
+        <label style="position:relative;display:inline-block;width:48px;height:26px;">
+          <input type="checkbox" checked style="opacity:0;width:0;height:0;">
+          <span style="position:absolute;inset:0;background:var(--brand);border-radius:13px;cursor:pointer;">
+            <span style="position:absolute;top:3px;right:3px;width:20px;height:20px;background:#fff;border-radius:50%;"></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="pm-card">
+        <div style="flex:1;">
+          <div class="pm-title">Advertising</div>
+          <div class="pm-meta">Used to show you personalised recommendations and ads on partner sites.</div>
+        </div>
+        <label style="position:relative;display:inline-block;width:48px;height:26px;">
+          <input type="checkbox" style="opacity:0;width:0;height:0;">
+          <span style="position:absolute;inset:0;background:#2a2f3c;border-radius:13px;cursor:pointer;">
+            <span style="position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;"></span>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn-solid">Confirm My Choices</button>
+      <button class="btn-ghost">Accept All</button>
+      <button class="btn-ghost">Reject Optional</button>
+    </div>
+
+    <h2>What are cookies?</h2>
+    <p>Cookies are small text files saved to your device. They let websites recognise you, remember your preferences and measure how the site is used. For more details see our <a href="privacy.html">Privacy Policy</a>.</p>
+  </article>
+
+  <div id="layoutFooter"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>renderNav("home","../"); renderFooter("../");</script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

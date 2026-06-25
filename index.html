@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hope Stream — Watch Movies, Series, Live Sports & Originals</title>
+  <meta name="description" content="Stream blockbuster movies, gripping originals, live sports, kids shows and award-winning documentaries on Hope Stream." />
+
+  <!-- Design tokens (Phase 1 approved palette) -->
+  <link rel="stylesheet" href="./css/variables.css" />
+  <!-- Global resets and base element styles -->
+  <link rel="stylesheet" href="./css/base.css" />
+  <!-- Reusable components: buttons, tiles, carousels, badges -->
+  <link rel="stylesheet" href="./css/components.css" />
+  <!-- Home page layout: nav, hero, content rows, footer -->
+  <link rel="stylesheet" href="./css/home.css" />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="stylesheet" href="./css/polish.css" />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body>
+
+  <!-- Top nav (rendered by shared.js) -->
+  <div id="layoutNav"></div>
+
+  <!-- ============================================================
+       SECTION: Hero banner (rotating featured content)
+       - Content populated from HERO_ITEMS (DUMMY DATA in data.js).
+       - API: GET /api/home/hero → { items: HeroItem[] }
+       ============================================================ -->
+  <section class="hero" id="hero" aria-label="Featured">
+    <!-- Decorative artwork; backend will swap for a still frame / trailer -->
+    <div class="hero__art" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <div class="hero__tag"       id="heroTag"></div>     <!-- Populated by JS -->
+      <h1  class="hero__title"     id="heroTitle"></h1>    <!-- Populated by JS -->
+      <div class="hero__meta"      id="heroMeta"></div>    <!-- Populated by JS -->
+      <p   class="hero__desc"      id="heroDesc"></p>      <!-- Populated by JS -->
+
+      <div class="hero__actions">
+        <a class="btn btn-primary" id="heroPlay" href="./pages/watch.html">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>
+          Play
+        </a>
+        <a class="btn btn-secondary" id="heroInfo" href="./pages/detail.html">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+          More Info
+        </a>
+        <a class="btn-icon" href="./pages/profile-manage.html" aria-label="Add to My List">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Pager dots for hero slides; populated by JS -->
+    <div class="hero__pager" id="heroPager" role="tablist" aria-label="Featured slide"></div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: Content rows
+       - All carousels render into #rowsRoot from HOME_ROWS.
+       - API: GET /api/home/feed → { rows: Row[] }
+       ============================================================ -->
+  <main class="content" id="rowsRoot" role="main"></main>
+
+  <!-- Footer (rendered by shared.js) -->
+  <div id="layoutFooter"></div>
+
+  <!-- Dummy content data (replace with API calls during integration) -->
+  <script src="./js/data.js"></script>
+  <!-- Shared nav/footer renderer -->
+  <script src="./js/shared.js"></script>
+  <!-- Home page controller -->
+  <script src="./js/home.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderNav("home", "./");
+      renderFooter("./");
+    });
+  </script>
+  <script src="./js/polish.js" defer></script>
+</body>
+</html>

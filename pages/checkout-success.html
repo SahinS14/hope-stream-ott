@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>You're In — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+  <link rel="stylesheet" href="../css/plans.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body data-plans="success">
+  <div id="layoutNav"></div>
+
+  <main class="plans-page">
+    <div class="confirm-card">
+      <div class="ico">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h1 style="font-size:28px;margin:0 0 10px;">Welcome to Hope Stream</h1>
+      <p class="sub" style="margin-bottom:24px;">
+        Your <strong id="sucPlan" style="color:var(--brand);">Standard</strong> membership is active.
+        Receipt sent to <strong>arnab@example.com</strong>.
+      </p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <a class="btn-solid" href="profile-select.html">Start Watching</a>
+        <a class="btn-ghost" href="account.html">View Account</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="layoutFooter"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/plans.js"></script>
+  <script>renderNav("home","../"); renderFooter("../");</script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

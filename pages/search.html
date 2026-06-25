@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Search — Hope Stream</title>
+  <meta name="description" content="Search Hope Stream's catalog of movies, series, originals and live events." />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/home.css" />
+  <link rel="stylesheet" href="../css/browse.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body>
+  <!-- SECTION: Top nav -->
+  <div id="layoutNav"></div>
+
+  <!-- SECTION: Search input -->
+  <section class="search-hero">
+    <!-- Search input: collects query string; API: GET /api/search?q={value} -->
+    <input class="search-hero__input" id="searchInput"
+           type="search" placeholder="Search for movies, shows, genres, sports…"
+           aria-label="Search Hope Stream" autofocus />
+    <p class="search-hero__hint" id="searchHint"></p>
+  </section>
+
+  <!-- SECTION: Result grid — populated by search.js -->
+  <main class="poster-grid" id="grid"></main>
+
+  <!-- SECTION: Footer -->
+  <div id="layoutFooter"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/search.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderNav("home", "../");
+      renderFooter("../");
+      initSearch();
+    });
+  </script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

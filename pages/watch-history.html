@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Viewing Activity — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body data-account="history">
+  <div id="layoutNav"></div>
+
+  <main class="account-page">
+    <header class="account-head">
+      <div>
+        <h1>Viewing Activity</h1>
+        <span class="member-since">Arnab · Last 30 days</span>
+      </div>
+      <a class="btn-ghost" href="#">Download all (CSV)</a>
+    </header>
+
+    <!-- API: GET /api/profiles/:id/history?range=30d -->
+    <div class="history-list">
+      <div class="history-item">
+        <time datetime="2026-06-24">24/06/2026</time>
+        <div class="hi-title">Echoes of Tomorrow: Season 2 · Episode 4 "Crossing Over"</div>
+        <div class="hi-actions">
+          <a href="detail.html?id=echoes">Details</a>
+          <a href="#" title="Hide from history">Hide</a>
+        </div>
+      </div>
+      <div class="history-item">
+        <time datetime="2026-06-23">23/06/2026</time>
+        <div class="hi-title">India vs Australia · 2nd ODI Highlights</div>
+        <div class="hi-actions"><a href="#">Details</a><a href="#">Hide</a></div>
+      </div>
+      <div class="history-item">
+        <time datetime="2026-06-22">22/06/2026</time>
+        <div class="hi-title">The Silent Hours (Movie)</div>
+        <div class="hi-actions"><a href="#">Details</a><a href="#">Hide</a></div>
+      </div>
+      <div class="history-item">
+        <time datetime="2026-06-21">21/06/2026</time>
+        <div class="hi-title">Echoes of Tomorrow: Season 2 · Episode 3</div>
+        <div class="hi-actions"><a href="#">Details</a><a href="#">Hide</a></div>
+      </div>
+      <div class="history-item">
+        <time datetime="2026-06-19">19/06/2026</time>
+        <div class="hi-title">Mumbai Indians vs Chennai Super Kings</div>
+        <div class="hi-actions"><a href="#">Details</a><a href="#">Hide</a></div>
+      </div>
+      <div class="history-item">
+        <time datetime="2026-06-18">18/06/2026</time>
+        <div class="hi-title">Family Crown: Season 1 · Episode 8</div>
+        <div class="hi-actions"><a href="#">Details</a><a href="#">Hide</a></div>
+      </div>
+      <div class="history-item">
+        <time datetime="2026-06-15">15/06/2026</time>
+        <div class="hi-title">Cosmic Drift (Movie)</div>
+        <div class="hi-actions"><a href="#">Details</a><a href="#">Hide</a></div>
+      </div>
+    </div>
+
+    <p style="margin-top:30px;color:#8a8a8a;font-size:13px;">
+      Hidden titles take up to 24 hours to be removed from all devices. They won't influence recommendations.
+    </p>
+  </main>
+
+  <div id="layoutFooter"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/account.js"></script>
+  <script>renderNav("home","../"); renderFooter("../");</script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

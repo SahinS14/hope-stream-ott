@@ -1,0 +1,251 @@
+/* ============================================================
+   HOPE STREAM — PLAYER (VOD + LIVE)
+   Full-bleed video with a Netflix/Hotstar style overlay:
+   - top bar  (back, title, episode tag)
+   - center   (big play/pause + skip ±10s)
+   - bottom   (scrubber, controls, fullscreen)
+   The overlay auto-hides after inactivity and reappears on
+   mouse move / tap.
+   ============================================================ */
+
+html, body { background: #000; }
+body.player-page { overflow: hidden; }
+
+.player {
+  position: fixed; inset: 0;
+  background: #000;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+}
+.player video,
+.player .video-js,
+.player .video-js video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+}
+/* Hide Video.js' own UI — we draw our own overlay */
+.video-js .vjs-control-bar,
+.video-js .vjs-big-play-button,
+.video-js .vjs-loading-spinner,
+.video-js .vjs-text-track-display { display: none !important; }
+
+/* ---------- OVERLAY ROOT ---------- */
+.overlay {
+  position: fixed; inset: 0;
+  z-index: 20;
+  display: flex; flex-direction: column;
+  background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, transparent 18%, transparent 72%, rgba(0,0,0,0.85) 100%);
+  opacity: 1;
+  transition: opacity var(--dur-base) var(--ease-out);
+  cursor: default;
+}
+.overlay.is-hidden { opacity: 0; cursor: none; }
+
+/* ---------- TOP BAR ---------- */
+.player-top {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.2rem 2rem;
+}
+.player-top__back {
+  color: #fff; width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  transition: background var(--dur-fast);
+}
+.player-top__back:hover { background: rgba(255,255,255,0.12); }
+.player-top__meta { line-height: 1.15; }
+.player-top__title { font-size: 1.1rem; font-weight: 700; }
+.player-top__sub   { font-size: 0.82rem; color: var(--color-text-secondary); }
+.player-top__spacer { flex: 1; }
+.player-top__pill {
+  padding: 0.35rem 0.7rem; border-radius: var(--radius-pill);
+  background: rgba(0,0,0,0.55); font-size: 0.75rem;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* ---------- CENTER CONTROLS ---------- */
+.player-center {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  gap: 4rem;
+}
+.center-btn {
+  color: #fff;
+  width: 64px; height: 64px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.35);
+  transition: transform var(--dur-fast), background var(--dur-fast);
+}
+.center-btn:hover { background: rgba(0,0,0,0.65); transform: scale(1.05); color: var(--color-primary); }
+.center-btn--big { width: 96px; height: 96px; }
+.center-btn--big svg { width: 56px; height: 56px; }
+.center-btn svg { width: 32px; height: 32px; }
+
+/* ---------- BOTTOM BAR ---------- */
+.player-bottom { padding: 0 2rem 1.4rem; }
+
+/* Scrubber */
+.scrub {
+  position: relative; height: 14px;
+  display: flex; align-items: center;
+  cursor: pointer; user-select: none;
+}
+.scrub__track {
+  position: absolute; left: 0; right: 0; height: 4px;
+  background: rgba(255,255,255,0.25);
+  border-radius: var(--radius-pill);
+}
+.scrub__buffer {
+  position: absolute; left: 0; height: 4px;
+  background: rgba(255,255,255,0.4);
+  border-radius: var(--radius-pill);
+}
+.scrub__fill {
+  position: absolute; left: 0; height: 4px;
+  background: var(--color-primary);
+  border-radius: var(--radius-pill);
+  pointer-events: none;
+}
+.scrub__thumb {
+  position: absolute;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  transform: translate(-50%, 0);
+  box-shadow: 0 0 0 4px rgba(242,168,29,0.25);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+.scrub:hover .scrub__thumb { opacity: 1; }
+.scrub__track:hover { height: 6px; } /* Netflix-like thickening */
+
+/* Controls row */
+.controls-row {
+  display: flex; align-items: center; gap: 1rem;
+  padding-top: 0.9rem;
+  color: #fff;
+}
+.controls-row__left,
+.controls-row__right { display: flex; align-items: center; gap: 0.7rem; }
+.controls-row__center { flex: 1; text-align: center; font-size: 0.95rem; font-weight: 600; }
+.ctl {
+  width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+.ctl:hover { background: rgba(255,255,255,0.12); color: var(--color-primary); }
+.ctl svg { width: 22px; height: 22px; }
+
+.time { font-variant-numeric: tabular-nums; font-size: 0.85rem; color: var(--color-text-secondary); }
+
+/* Volume slider — appears on hover */
+.vol {
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.vol__bar {
+  width: 0; overflow: hidden;
+  transition: width var(--dur-base) var(--ease-out);
+}
+.vol:hover .vol__bar { width: 90px; }
+.vol__bar input {
+  width: 90px; accent-color: var(--color-primary);
+}
+
+/* ---------- POPOVER (subtitles / audio / settings / next ep) ---------- */
+.pop {
+  position: absolute;
+  bottom: 70px;
+  right: 2rem;
+  min-width: 240px;
+  background: rgba(11,22,34,0.96);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0;
+  box-shadow: var(--shadow-modal);
+  display: none;
+  z-index: 30;
+}
+.pop.is-open { display: block; }
+.pop__head { padding: 0.4rem 1rem 0.6rem; font-size: 0.78rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.pop__item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.55rem 1rem;
+  font-size: 0.92rem; cursor: pointer;
+  transition: background var(--dur-fast);
+}
+.pop__item:hover { background: var(--color-surface-hover); }
+.pop__item.is-on { color: var(--color-primary); font-weight: 700; }
+.pop__item .check { color: var(--color-primary); }
+
+/* ---------- NEXT-EPISODE CARD (bottom right, Netflix style) ---------- */
+.next-ep {
+  position: absolute;
+  right: 2rem; bottom: 90px;
+  width: 360px;
+  background: rgba(11,22,34,0.95);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: none;
+  box-shadow: var(--shadow-modal);
+  z-index: 25;
+}
+.next-ep.is-visible { display: block; }
+.next-ep__label { font-size: 0.78rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+.next-ep__row { display: flex; gap: 0.8rem; }
+.next-ep__thumb { width: 120px; aspect-ratio: 16/9; border-radius: var(--radius-sm); background: var(--gradient-mosaic); flex-shrink: 0; }
+.next-ep h4 { font-size: 0.95rem; margin-bottom: 0.25rem; }
+.next-ep p { font-size: 0.78rem; color: var(--color-text-secondary); line-height: 1.4; }
+.next-ep__cta { margin-top: 0.7rem; display: flex; gap: 0.5rem; }
+
+/* ---------- EPISODE PANEL (slide-in right) ---------- */
+.ep-panel {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: min(420px, 90vw);
+  background: var(--color-bg);
+  border-left: 1px solid var(--color-border);
+  transform: translateX(100%);
+  transition: transform var(--dur-base) var(--ease-out);
+  z-index: 40;
+  display: flex; flex-direction: column;
+}
+.ep-panel.is-open { transform: translateX(0); }
+.ep-panel__head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 1.2rem 0.8rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.ep-panel__head h3 { font-size: 1.1rem; }
+.ep-panel__body { flex: 1; overflow-y: auto; }
+.ep-panel .episode { padding: 1rem 1.2rem; }
+
+/* ---------- LIVE-SPECIFIC ---------- */
+.live-pill {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  background: var(--color-accent-red);
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.live-pill::before {
+  content:""; width:6px; height:6px; border-radius:50%;
+  background:#fff; animation: live-pulse 1.4s infinite var(--ease-out);
+}
+.dvr-note { font-size: 0.78rem; color: var(--color-text-muted); }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 720px) {
+  .player-top, .player-bottom { padding-left: 1rem; padding-right: 1rem; }
+  .player-center { gap: 2rem; }
+  .center-btn { width: 52px; height: 52px; }
+  .center-btn--big { width: 76px; height: 76px; }
+  .center-btn--big svg { width: 44px; height: 44px; }
+  .next-ep { width: calc(100% - 2rem); right: 1rem; }
+  .pop { right: 1rem; }
+}

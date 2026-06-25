@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Who's Watching? — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body data-account="picker">
+  <div class="profile-shell">
+    <div class="auth-top">
+      <a class="nav__logo" href="../index.html">HOPE<span>STREAM</span></a>
+      <a class="auth-help" href="login.html">Sign Out</a>
+    </div>
+
+    <main class="picker-wrap">
+      <h1>Who's watching?</h1>
+      <!-- Profile tiles injected by initPicker() -->
+      <div class="picker-grid" id="pickerGrid"></div>
+      <a class="picker-manage" href="profile-manage.html">Manage Profiles</a>
+    </main>
+  </div>
+  <script src="../js/account.js"></script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

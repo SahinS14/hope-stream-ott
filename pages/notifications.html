@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notifications — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body data-account="notifications">
+  <div id="layoutNav"></div>
+
+  <main class="account-page">
+    <header class="account-head">
+      <div>
+        <h1>Notifications</h1>
+        <span class="member-since">New episodes, sport updates, and personalised picks.</span>
+      </div>
+      <a class="btn-ghost" href="#">Mark all as read</a>
+    </header>
+
+    <!-- API: GET /api/notifications -> [{ id, title, message, thumb, time, unread, href }] -->
+    <div class="notif-list">
+      <div class="notif-item">
+        <div class="notif-thumb" style="background:linear-gradient(135deg,#F2A81D,#b9791b);"></div>
+        <div class="notif-body">
+          <div class="notif-title">New Episode: Echoes of Tomorrow S2:E5</div>
+          <div class="notif-msg">"The Reckoning" is now available. Continue watching the season.</div>
+          <div class="notif-time">Just now</div>
+        </div>
+        <div class="notif-dot"></div>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-thumb" style="background:linear-gradient(135deg,#E74C3C,#922b21);"></div>
+        <div class="notif-body">
+          <div class="notif-title">Live now: India vs Australia · 3rd ODI</div>
+          <div class="notif-msg">Streaming live in 4K with regional commentary.</div>
+          <div class="notif-time">2 hours ago</div>
+        </div>
+        <div class="notif-dot"></div>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-thumb" style="background:linear-gradient(135deg,#13315c,#0b1320);"></div>
+        <div class="notif-body">
+          <div class="notif-title">Top 10 in India today</div>
+          <div class="notif-msg">See what everyone's watching this week.</div>
+          <div class="notif-time">Yesterday</div>
+        </div>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-thumb" style="background:linear-gradient(135deg,#2ECC71,#196f3d);"></div>
+        <div class="notif-body">
+          <div class="notif-title">Your June bill is ready</div>
+          <div class="notif-msg">₹649 was charged to Visa ending 4242. Tap to view receipt.</div>
+          <div class="notif-time">3 days ago</div>
+        </div>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-thumb" style="background:linear-gradient(135deg,#9B59B6,#5b2c6f);"></div>
+        <div class="notif-body">
+          <div class="notif-title">Coming soon: "Midnight Library"</div>
+          <div class="notif-msg">Premieres 4 July. Tap to add to My List.</div>
+          <div class="notif-time">1 week ago</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="layoutFooter"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/account.js"></script>
+  <script>renderNav("home","../"); renderFooter("../");</script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

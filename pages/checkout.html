@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+  <link rel="stylesheet" href="../css/plans.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body data-plans="checkout">
+  <div id="layoutNav"></div>
+
+  <main class="plans-page">
+    <h1>Set up your payment</h1>
+    <p class="sub">Secure checkout. You won't be charged until your free trial ends.</p>
+
+    <div class="checkout-wrap">
+      <div class="checkout-steps">
+
+        <!-- Step 1: Payment method -->
+        <section class="step-card">
+          <h3><span class="step-num">1</span> Choose payment method</h3>
+          <div class="pay-methods">
+            <button class="pay-tile is-on" type="button" data-method="Credit / Debit Card"><span class="pi">💳</span>Card</button>
+            <button class="pay-tile" type="button" data-method="UPI"><span class="pi">📱</span>UPI</button>
+            <button class="pay-tile" type="button" data-method="Net Banking"><span class="pi">🏦</span>Net Banking</button>
+            <button class="pay-tile" type="button" data-method="Wallet"><span class="pi">👛</span>Wallet</button>
+            <button class="pay-tile" type="button" data-method="PayPal"><span class="pi">🅿️</span>PayPal</button>
+          </div>
+
+          <!-- Card form (default visible; backend would swap by selected method) -->
+          <div class="card-form">
+            <div class="full">
+              <label for="cc-num">Card number</label>
+              <input id="cc-num" type="text" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19" />
+            </div>
+            <div class="full">
+              <label for="cc-name">Name on card</label>
+              <input id="cc-name" type="text" placeholder="Arnab Roy" />
+            </div>
+            <div>
+              <label for="cc-exp">Expiry</label>
+              <input id="cc-exp" type="text" placeholder="MM / YY" maxlength="7" />
+            </div>
+            <div>
+              <label for="cc-cvc">CVC</label>
+              <input id="cc-cvc" type="text" inputmode="numeric" placeholder="123" maxlength="4" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 2: Billing address -->
+        <section class="step-card">
+          <h3><span class="step-num">2</span> Billing address</h3>
+          <div class="card-form">
+            <div class="full"><label>Street</label><input type="text" placeholder="221B Park Street" /></div>
+            <div><label>City</label><input type="text" placeholder="Kolkata" /></div>
+            <div><label>PIN code</label><input type="text" placeholder="700016" inputmode="numeric" maxlength="6" /></div>
+            <div><label>State</label><input type="text" placeholder="West Bengal" /></div>
+            <div><label>Country</label><input type="text" value="India" readonly /></div>
+          </div>
+        </section>
+
+        <!-- Step 3: Confirm -->
+        <section class="step-card">
+          <h3><span class="step-num">3</span> Review &amp; pay</h3>
+          <p style="color:#cfd6e1;font-size:14px;margin:0 0 18px;">
+            By clicking the button below, you agree to our <a href="#" style="color:var(--brand);">Terms of Use</a>,
+            authorize <span id="methodLabel">Credit / Debit Card</span> charges on a recurring basis until you cancel,
+            and acknowledge our <a href="#" style="color:var(--brand);">Privacy Statement</a>.
+          </p>
+          <button id="payBtn" class="btn-solid" style="width:100%;font-size:16px;padding:14px;">
+            Start Membership
+          </button>
+        </section>
+      </div>
+
+      <!-- Sidebar summary -->
+      <aside class="summary" id="summary">
+        <h3>Order Summary</h3>
+        <div class="li"><span id="sumPlan">Standard (Monthly)</span></div>
+        <div class="li"><span>Subtotal</span><span id="sumBase">₹0</span></div>
+        <div class="li"><span>GST (18%)</span><span id="sumTax">₹0</span></div>
+
+        <div class="promo">
+          <input id="promoInput" type="text" placeholder="Promo code" />
+          <button id="promoBtn" type="button">Apply</button>
+        </div>
+        <div id="promoMsg" style="color:#8a8a8a;font-size:12px;margin-top:-8px;margin-bottom:8px;"></div>
+
+        <div class="li total"><span>Total today</span><span id="sumTotal">₹0</span></div>
+        <p class="fineprint">
+          Renews automatically on <strong id="nextBill">—</strong>.
+          Cancel anytime in <a href="account.html" style="color:#9aa5b6;">Account</a>.
+          Payments are processed securely.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <div id="layoutFooter"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/plans.js"></script>
+  <script>renderNav("home","../"); renderFooter("../");</script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

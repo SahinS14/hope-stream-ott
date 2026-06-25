@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Choose Your Plan — Hope Stream</title>
+  <meta name="description" content="Pick the Hope Stream plan that's right for you. Cancel anytime." />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+  <link rel="stylesheet" href="../css/plans.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body data-plans="plans">
+  <div id="layoutNav"></div>
+
+  <main class="plans-page">
+    <h1>Choose the plan that's right for you</h1>
+    <p class="sub">Watch all you want. Cancel anytime. All prices in INR, inclusive of taxes.</p>
+
+    <!-- Monthly / Yearly toggle -->
+    <div class="billing-toggle">
+      <button class="is-on" data-cycle="monthly">Monthly</button>
+      <button data-cycle="yearly">Yearly <span class="save-pill">Save 17%</span></button>
+    </div>
+
+    <!-- Plan grid injected by initPlans() -->
+    <div class="plan-grid" id="planGrid"></div>
+
+    <p class="sub" style="margin-top:30px;text-align:center;font-size:13px;">
+      HD, Full HD and 4K availability subject to your internet service and device capabilities.
+      Not all content is available in 4K. See <a href="help-center.html" style="color:var(--brand);">Help Center</a> for more details.
+    </p>
+  </main>
+
+  <div id="layoutFooter"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/plans.js"></script>
+  <script>renderNav("home","../"); renderFooter("../");</script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

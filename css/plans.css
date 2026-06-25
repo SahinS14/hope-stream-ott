@@ -1,0 +1,275 @@
+/* ============================================================
+   HOPE STREAM — PLANS / BILLING / CHECKOUT
+   Styles for plan selection, checkout, billing history,
+   payment methods, gift cards, redeem, cancel membership.
+   ============================================================ */
+
+/* Generic page shell using account header style */
+.plans-page{
+  max-width:1200px; margin:96px auto 80px; padding:0 24px; color:#fff;
+}
+.plans-page h1{
+  font-size:36px; font-weight:300; margin:0 0 6px; letter-spacing:-.3px;
+}
+.plans-page .sub{ color:#8a8a8a; margin:0 0 36px; }
+
+/* ===== Plan comparison grid ===== */
+.plan-grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:14px;
+  background:#13192a;
+  border:1px solid #2a2f3c; border-radius:10px;
+  overflow:hidden;
+}
+.plan-col{
+  padding:24px 20px;
+  border-right:1px solid #2a2f3c;
+  background:#13192a;
+  position:relative;
+  display:flex; flex-direction:column;
+}
+.plan-col:last-child{ border-right:0; }
+.plan-col.is-best{
+  background:linear-gradient(180deg, rgba(242,168,29,.08), #13192a 40%);
+  border:2px solid var(--brand);
+  margin:-1px;
+}
+.plan-col.is-best::before{
+  content:"MOST POPULAR";
+  position:absolute; top:-1px; left:50%; transform:translateX(-50%) translateY(-50%);
+  background:var(--brand); color:#0b1320; font-size:11px; font-weight:800;
+  padding:4px 12px; border-radius:999px; letter-spacing:1px;
+}
+
+.plan-name{
+  color:var(--brand); font-weight:800; font-size:14px; letter-spacing:1px;
+  text-transform:uppercase; margin:0 0 6px;
+}
+.plan-price{
+  color:#fff; font-size:36px; font-weight:800; margin:0 0 4px;
+}
+.plan-price .per{ color:#8a8a8a; font-size:14px; font-weight:400; }
+.plan-tag{ color:#8a8a8a; font-size:13px; margin:0 0 18px; min-height:20px; }
+
+.plan-features{
+  list-style:none; margin:0 0 22px; padding:0;
+  display:flex; flex-direction:column; gap:10px;
+  flex:1;
+}
+.plan-features li{
+  display:flex; gap:10px; align-items:flex-start;
+  color:#cfd6e1; font-size:14px; line-height:1.4;
+}
+.plan-features li::before{
+  content:"✓"; color:var(--brand); font-weight:800; flex-shrink:0;
+}
+.plan-features li.is-off{ color:#5a6478; }
+.plan-features li.is-off::before{ content:"–"; color:#5a6478; }
+
+.plan-cta{
+  display:block; text-align:center; padding:12px;
+  background:#2a2f3c; color:#fff; text-decoration:none; border-radius:4px;
+  font-weight:700; letter-spacing:.5px;
+  transition:background .15s;
+}
+.plan-cta:hover{ background:#3a4051; }
+.plan-col.is-best .plan-cta{ background:var(--brand); color:#0b1320; }
+.plan-col.is-best .plan-cta:hover{ background:#ffb733; }
+.plan-cta.is-current{
+  background:transparent; border:1px solid #8a8a8a; color:#8a8a8a;
+  pointer-events:none;
+}
+
+/* Toggle (monthly / yearly) */
+.billing-toggle{
+  display:inline-flex; background:#1a1f2b; border-radius:999px; padding:4px;
+  margin-bottom:30px;
+}
+.billing-toggle button{
+  background:none; border:0; padding:10px 22px; font-weight:600;
+  color:#8a8a8a; cursor:pointer; border-radius:999px;
+}
+.billing-toggle button.is-on{ background:var(--brand); color:#0b1320; }
+.save-pill{ color:var(--brand); font-size:12px; margin-left:6px; }
+
+/* ===== Checkout (Step layout) ===== */
+.checkout-wrap{
+  display:grid; grid-template-columns: 1fr 360px; gap:32px;
+}
+.checkout-steps{ display:flex; flex-direction:column; gap:18px; }
+.step-card{
+  background:#13192a; border:1px solid #2a2f3c; border-radius:8px;
+  padding:22px;
+}
+.step-card h3{
+  margin:0 0 14px; font-size:16px; color:#fff;
+  display:flex; align-items:center; gap:10px;
+}
+.step-num{
+  width:24px; height:24px; border-radius:50%;
+  background:var(--brand); color:#0b1320;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:13px;
+}
+
+/* Payment method tiles */
+.pay-methods{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px;
+  margin-bottom:18px;
+}
+.pay-tile{
+  background:#1a1f2b; border:2px solid transparent; border-radius:6px;
+  padding:14px; text-align:center; cursor:pointer;
+  color:#cfd6e1; font-weight:600; font-size:13px;
+  transition:border-color .15s, background .15s;
+}
+.pay-tile:hover{ background:#222937; }
+.pay-tile.is-on{ border-color:var(--brand); background:rgba(242,168,29,.08); }
+.pay-tile .pi{ display:block; font-size:24px; margin-bottom:6px; }
+
+/* Card form */
+.card-form{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.card-form .full{ grid-column:1 / -1; }
+.card-form input{
+  background:#1a1f2b; border:1px solid transparent; border-radius:4px;
+  color:#fff; padding:12px 14px; font-size:14px; width:100%; outline:none;
+}
+.card-form input:focus{ border-color:var(--brand); }
+.card-form label{ display:block; color:#8a8a8a; font-size:12px; margin-bottom:4px; }
+
+/* Order summary sidebar */
+.summary{
+  background:#13192a; border:1px solid #2a2f3c; border-radius:8px;
+  padding:22px; position:sticky; top:96px; height:fit-content;
+}
+.summary h3{ margin:0 0 14px; font-size:16px; color:#fff; }
+.summary .li{
+  display:flex; justify-content:space-between; padding:8px 0;
+  color:#cfd6e1; font-size:14px;
+}
+.summary .li.total{
+  border-top:1px solid #2a2f3c; margin-top:6px; padding-top:14px;
+  color:#fff; font-weight:700; font-size:18px;
+}
+.summary .promo{
+  display:flex; gap:8px; margin:12px 0 16px;
+}
+.summary .promo input{
+  flex:1; background:#1a1f2b; border:0; color:#fff; padding:10px;
+  border-radius:4px; font-size:13px;
+}
+.summary .promo button{
+  background:transparent; color:var(--brand); border:1px solid var(--brand);
+  padding:0 14px; border-radius:4px; cursor:pointer; font-weight:700; font-size:13px;
+}
+.summary .fineprint{ color:#8a8a8a; font-size:12px; line-height:1.5; margin-top:14px; }
+
+/* ===== Billing history ===== */
+.bill-table{
+  width:100%; border-collapse:collapse; color:#fff;
+}
+.bill-table th, .bill-table td{
+  text-align:left; padding:14px 12px; border-bottom:1px solid #2a2f3c;
+  font-size:14px;
+}
+.bill-table th{
+  color:#8a8a8a; font-weight:600; font-size:12px; text-transform:uppercase;
+  letter-spacing:1px;
+}
+.bill-table td a{ color:#cfd6e1; text-decoration:none; }
+.bill-table td a:hover{ color:#fff; text-decoration:underline; }
+.status-pill{
+  font-size:11px; font-weight:700; padding:3px 8px; border-radius:3px;
+  text-transform:uppercase; letter-spacing:.5px;
+}
+.status-pill.is-paid{ background:rgba(46,204,113,.15); color:#2ecc71; }
+.status-pill.is-failed{ background:rgba(232,124,3,.15); color:#e87c03; }
+.status-pill.is-refund{ background:rgba(155,89,182,.15); color:#9b59b6; }
+
+/* ===== Payment methods list ===== */
+.pm-list{ display:flex; flex-direction:column; gap:12px; max-width:680px; }
+.pm-card{
+  display:flex; align-items:center; gap:14px;
+  background:#13192a; border:1px solid #2a2f3c; border-radius:8px; padding:16px;
+}
+.pm-brand{
+  width:48px; height:32px; border-radius:4px;
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-weight:800; font-size:11px;
+}
+.pm-brand.visa{ background:#1A1F71; }
+.pm-brand.mc{ background:linear-gradient(90deg,#EB001B 50%, #F79E1B 50%); }
+.pm-brand.upi{ background:#2ECC71; }
+.pm-body{ flex:1; }
+.pm-title{ color:#fff; font-weight:600; }
+.pm-meta{ color:#8a8a8a; font-size:13px; }
+.pm-tag{
+  background:rgba(242,168,29,.15); color:var(--brand);
+  font-size:11px; padding:2px 8px; border-radius:3px; font-weight:700;
+  margin-left:8px;
+}
+
+/* ===== Gift cards ===== */
+.gc-grid{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:18px;
+}
+.gc-card{
+  border-radius:12px; padding:24px; color:#fff;
+  background:linear-gradient(135deg, var(--brand), #b9791b);
+  position:relative; overflow:hidden; cursor:pointer;
+  transition:transform .15s;
+}
+.gc-card:hover{ transform:translateY(-4px); }
+.gc-card:nth-child(2){ background:linear-gradient(135deg,#13315c,#0b1320); }
+.gc-card:nth-child(3){ background:linear-gradient(135deg,#E74C3C,#922b21); }
+.gc-card:nth-child(4){ background:linear-gradient(135deg,#9B59B6,#5b2c6f); }
+.gc-card .gc-amt{ font-size:36px; font-weight:800; }
+.gc-card .gc-label{ font-size:12px; opacity:.8; letter-spacing:2px; text-transform:uppercase; }
+.gc-card .gc-logo{
+  position:absolute; bottom:14px; right:16px; opacity:.7;
+  font-weight:900; letter-spacing:1px;
+}
+
+/* ===== Cancel membership ===== */
+.cancel-wrap{ max-width:720px; margin:0 auto; }
+.cancel-card{
+  background:#13192a; border:1px solid #2a2f3c; border-radius:8px;
+  padding:30px; text-align:center;
+}
+.cancel-card .big{ font-size:24px; color:#fff; font-weight:400; margin:0 0 10px; }
+.cancel-card .info{ color:#cfd6e1; margin:0 0 24px; }
+.cancel-reasons{
+  display:flex; flex-direction:column; gap:10px; margin:24px 0;
+}
+.cancel-reasons label{
+  display:flex; align-items:center; gap:10px;
+  padding:12px 16px; background:#1a1f2b; border-radius:4px;
+  color:#cfd6e1; cursor:pointer;
+}
+.cancel-reasons label:hover{ background:#222937; }
+.cancel-reasons input{ accent-color:var(--brand); }
+
+/* Confirmation card */
+.confirm-card{
+  max-width:520px; margin:60px auto; padding:40px;
+  background:#13192a; border:1px solid #2a2f3c; border-radius:10px;
+  text-align:center;
+}
+.confirm-card .ico{
+  width:64px; height:64px; border-radius:50%;
+  background:rgba(46,204,113,.12); color:#2ecc71;
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 18px;
+}
+
+/* Responsive */
+@media (max-width:980px){
+  .plan-grid{ grid-template-columns:1fr 1fr; }
+  .checkout-wrap{ grid-template-columns:1fr; }
+  .summary{ position:static; }
+}
+@media (max-width:560px){
+  .plan-grid{ grid-template-columns:1fr; }
+  .card-form{ grid-template-columns:1fr; }
+}

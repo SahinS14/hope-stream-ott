@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payment Methods — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+  <link rel="stylesheet" href="../css/plans.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body>
+  <div id="layoutNav"></div>
+
+  <main class="plans-page">
+    <h1>Payment Methods</h1>
+    <p class="sub">Manage how you pay for Hope Stream.</p>
+
+    <!-- API: GET /api/billing/payment-methods -->
+    <div class="pm-list">
+      <div class="pm-card">
+        <div class="pm-brand visa">VISA</div>
+        <div class="pm-body">
+          <div class="pm-title">•••• 4242 <span class="pm-tag">Default</span></div>
+          <div class="pm-meta">Expires 04/28 · Arnab Roy</div>
+        </div>
+        <div><a href="#" style="color:#cfd6e1;text-decoration:none;font-size:14px;">Edit</a></div>
+      </div>
+
+      <div class="pm-card">
+        <div class="pm-brand mc">MC</div>
+        <div class="pm-body">
+          <div class="pm-title">•••• 1881</div>
+          <div class="pm-meta">Expires 09/27 · HDFC Mastercard</div>
+        </div>
+        <div style="display:flex;gap:14px;">
+          <a href="#" style="color:#cfd6e1;text-decoration:none;font-size:14px;">Make default</a>
+          <a href="#" style="color:#e87c03;text-decoration:none;font-size:14px;">Remove</a>
+        </div>
+      </div>
+
+      <div class="pm-card">
+        <div class="pm-brand upi">UPI</div>
+        <div class="pm-body">
+          <div class="pm-title">arnab@oksbi</div>
+          <div class="pm-meta">UPI Autopay · Linked 12 Jan 2026</div>
+        </div>
+        <div style="display:flex;gap:14px;">
+          <a href="#" style="color:#cfd6e1;text-decoration:none;font-size:14px;">Make default</a>
+          <a href="#" style="color:#e87c03;text-decoration:none;font-size:14px;">Remove</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="#" class="btn-solid">+ Add Payment Method</a>
+      <a href="redeem.html" class="btn-ghost">Redeem Gift Card</a>
+      <a href="billing-history.html" class="btn-ghost">Billing History</a>
+    </div>
+  </main>
+
+  <div id="layoutFooter"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>renderNav("home","../"); renderFooter("../");</script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

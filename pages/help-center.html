@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Help Center — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body data-account="help">
+  <div id="layoutNav"></div>
+
+  <section class="help-hero">
+    <h1>Hi, how can we help?</h1>
+    <p>Browse popular topics or search our knowledge base.</p>
+    <form class="help-search" onsubmit="event.preventDefault(); console.log('[help] search', this.q.value);">
+      <input name="q" type="search" placeholder="Search for an article, e.g. 'reset password'" />
+      <button type="submit">Search</button>
+    </form>
+  </section>
+
+  <!-- Topic tiles — API: GET /api/help/topics -->
+  <section class="help-topics">
+    <a class="help-topic" href="#">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v.01M12 8a3 3 0 0 1 3 3c0 2-3 2-3 4"/></svg></div>
+      <h3>Getting Started</h3><p>Signing up, choosing a plan, supported devices.</p>
+    </a>
+    <a class="help-topic" href="#">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg></div>
+      <h3>Billing &amp; Payments</h3><p>Manage plan, update card, view invoices.</p>
+    </a>
+    <a class="help-topic" href="#">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6,4 20,12 6,20 6,4"/></svg></div>
+      <h3>Playback &amp; Streaming</h3><p>Buffering, quality, audio &amp; subtitles.</p>
+    </a>
+    <a class="help-topic" href="#">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h3>Account &amp; Security</h3><p>Password, devices, parental controls.</p>
+    </a>
+    <a class="help-topic" href="#">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <h3>Live Sports</h3><p>Schedule, blackouts, multi-cam &amp; DVR.</p>
+    </a>
+    <a class="help-topic" href="#">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0z"/><path d="M3 21l4.5-4.5"/></svg></div>
+      <h3>Contact Us</h3><p>Chat 24/7 or call our support line.</p>
+    </a>
+  </section>
+
+  <!-- FAQ — accordion bound by initHelp() -->
+  <section class="faq-wrap">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <div class="faq-q">How do I change my plan?</div>
+      <div class="faq-a">Go to <a href="account.html" style="color:var(--brand);">Account</a> → Plan Details → Change plan. Your new plan starts on the next billing date; you keep current benefits until then.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Why is my video buffering or low quality?</div>
+      <div class="faq-a">Streaming quality depends on your internet speed. For HD we recommend 5 Mbps, 4K needs 25 Mbps. Try lowering quality in the player settings or pausing other devices.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How many devices can stream at the same time?</div>
+      <div class="faq-a">Basic: 1 device, Standard: 2 devices, Premium: 4 devices. You can view recent device activity on the <a href="devices.html" style="color:var(--brand);">Devices page</a>.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How do I download titles for offline viewing?</div>
+      <div class="faq-a">Open the title in the iOS or Android app and tap the download icon. Downloads expire 30 days after first viewing or 48 hours after you press Play.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I cancel anytime?</div>
+      <div class="faq-a">Yes. Go to Account → Cancel membership. You'll continue to have access until the end of your current billing period.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How do I report inappropriate content?</div>
+      <div class="faq-a">On any title page, tap the three-dot menu and choose "Report a concern". Our moderation team reviews reports within 48 hours.</div>
+    </div>
+  </section>
+
+  <div id="layoutFooter"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/account.js"></script>
+  <script>renderNav("home","../"); renderFooter("../");</script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

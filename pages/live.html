@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <meta name="theme-color" content="#0B1622" />
+  <style>
+    html,body{background:#000;height:100%;margin:0;overflow:hidden}
+    .yt-stage{position:fixed;inset:0;background:#000}
+    .yt-stage iframe{width:100%;height:100%;border:0;display:block}
+    .yt-topbar{position:fixed;top:0;left:0;right:0;z-index:5;
+      display:flex;align-items:center;gap:14px;padding:14px 22px;
+      background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0));
+      color:#fff;font-family:var(--font-display);transition:opacity .3s}
+    .yt-topbar.is-hidden{opacity:0;pointer-events:none}
+    .yt-topbar a.back{color:#fff;display:inline-flex;align-items:center;justify-content:center;
+      width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.55);
+      border:2px solid rgba(255,255,255,.5);text-decoration:none;flex-shrink:0}
+    .live-pill{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;
+      font-weight:700;padding:4px 10px;background:#d8372b;color:#fff;border-radius:3px;
+      letter-spacing:.1em;text-transform:uppercase}
+    .live-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;
+      animation:pulse 1.4s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  </style>
+</head>
+<body>
+  <div class="yt-stage">
+    <iframe id="ytFrame" src="" title="Hope Stream Live"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            allowfullscreen></iframe>
+  </div>
+  <header class="yt-topbar" id="ytTop">
+    <a class="back" href="live-schedule.html" aria-label="Back">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+    <div style="min-width:0;flex:1">
+      <div style="font-weight:700;font-size:1.1rem" id="ytTitle">Live Event</div>
+      <div style="font-size:.85rem;color:#cfd6e1;display:flex;align-items:center;gap:8px;margin-top:4px">
+        <span class="live-pill">Live</span> <span>4K · Multi-cam · Stats</span>
+      </div>
+    </div>
+  </header>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>
+    (function(){
+      const id = qs("id") || "h2";
+      const ytId = ytIdFor(id, {live:true});
+      const title = qs("title") || "Live Now on Hope Stream";
+      document.getElementById("ytTitle").textContent = title;
+      document.getElementById("ytFrame").src =
+        `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+      const top = document.getElementById("ytTop"); let t;
+      function show(){ top.classList.remove("is-hidden");
+        clearTimeout(t); t = setTimeout(()=>top.classList.add("is-hidden"), 4000); }
+      ["mousemove","touchstart","keydown"].forEach(ev => document.addEventListener(ev, show, {passive:true}));
+      show();
+    })();
+  </script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

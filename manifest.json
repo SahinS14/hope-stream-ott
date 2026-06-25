@@ -1,0 +1,15 @@
+{
+  "name": "Hope Stream",
+  "short_name": "HopeStream",
+  "description": "Stream movies, TV, originals and live sports on Hope Stream.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1622",
+  "theme_color": "#F2A81D",
+  "icons": [
+    { "src": "/assets/logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

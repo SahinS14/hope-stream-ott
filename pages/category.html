@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Category — Hope Stream</title>
+  <meta name="description" content="Explore a Hope Stream category — top picks, new arrivals and curated collections." />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/home.css" />
+  <link rel="stylesheet" href="../css/browse.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body>
+  <!-- SECTION: Top nav -->
+  <div id="layoutNav"></div>
+
+  <!-- SECTION: Category heading; reads ?name= -->
+  <header class="page-head">
+    <div>
+      <h1 class="page-head__title" id="pageTitle">Category</h1>
+      <p class="page-head__sub">Hand-picked titles in this collection.</p>
+    </div>
+    <select class="filter-select" id="sort" aria-label="Sort by">
+      <option value="suggested">Suggested</option>
+      <option value="az">A–Z</option>
+      <option value="new">Newest first</option>
+    </select>
+  </header>
+
+  <!-- SECTION: Filter pills (subgenres) — API: GET /api/categories/{slug}/filters -->
+  <div class="filters">
+    <button class="filter-pill is-active" data-genre="all">All</button>
+    <button class="filter-pill" data-genre="drama">Drama</button>
+    <button class="filter-pill" data-genre="thriller">Thriller</button>
+    <button class="filter-pill" data-genre="romance">Romance</button>
+    <button class="filter-pill" data-genre="documentary">Documentary</button>
+  </div>
+
+  <!-- SECTION: Grid — API: GET /api/categories/{slug}?page= -->
+  <main class="poster-grid" id="grid"></main>
+
+  <!-- SECTION: Footer -->
+  <div id="layoutFooter"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/browse.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderNav("home", "../");
+      renderFooter("../");
+      const name = qs("name") || "Trending This Week";
+      document.getElementById("pageTitle").textContent = name;
+      const items = allItems();
+      renderGrid(items);
+      wireFilters(items);
+    });
+  </script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

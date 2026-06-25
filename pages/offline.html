@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>You're Offline — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+  <link rel="stylesheet" href="../css/marketing.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body>
+  <div class="err-shell">
+    <div class="auth-top">
+      <a class="nav__logo" href="../index.html">HOPE<span>STREAM</span></a>
+      <span class="auth-help" id="netState">Offline</span>
+    </div>
+    <main class="err-wrap">
+      <div class="err-icon">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="0.5" fill="currentColor"/><path d="m2 2 20 20"/></svg>
+      </div>
+      <h1>You're offline</h1>
+      <p class="lead">It looks like you've lost your internet connection. Check your Wi-Fi or mobile data and try again. Downloaded titles are still available in the mobile app.</p>
+      <div class="err-actions">
+        <button class="btn-solid" onclick="location.reload()">Try Again</button>
+        <a class="btn-ghost" href="help-center.html">Troubleshoot</a>
+      </div>
+      <p style="margin-top:30px;color:#8a8a8a;font-size:12px;letter-spacing:1px;">ERROR CODE <strong style="color:#cfd6e1;">NSES-NET-OFFLINE</strong></p>
+    </main>
+  </div>
+  <script>
+    // Auto-redirect when connection comes back
+    window.addEventListener("online", () => { document.getElementById("netState").textContent = "Online — reloading…"; setTimeout(()=>location.reload(), 600); });
+  </script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Title — Hope Stream</title>
+  <meta name="description" content="Watch this title on Hope Stream. Episodes, cast, trailers and more." />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/home.css" />
+  <link rel="stylesheet" href="../css/browse.css" />
+  <link rel="stylesheet" href="../css/detail.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body>
+  <!-- SECTION: Top nav -->
+  <div id="layoutNav"></div>
+
+  <!-- SECTION: Detail hero — populated by detail.js
+       API: GET /api/content/{id} -->
+  <section class="detail-hero">
+    <div class="detail-hero__art" id="dArt" aria-hidden="true"></div>
+    <div class="detail-hero__inner">
+      <div class="detail-hero__crumb">
+        <a href="../index.html">Home</a> › <a href="./browse.html">Browse</a> › <span id="dCrumb">Title</span>
+      </div>
+      <h1 class="detail-hero__title" id="dTitle">Title</h1>
+      <div class="detail-hero__meta" id="dMeta"></div>
+      <p class="detail-hero__desc" id="dDesc"></p>
+      <div class="detail-hero__cast" id="dCast"></div>
+
+      <div class="detail-hero__actions">
+        <!-- Play CTA → opens YouTube-backed watch page -->
+        <a class="btn btn-primary" id="detailPlay" href="watch.html">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> Play
+        </a>
+        <a class="btn btn-secondary" id="detailTrailer" href="watch.html">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg> Trailer
+        </a>
+        <!-- Add to My List → POST /api/me/watchlist -->
+        <button class="btn-icon" aria-label="Add to My List">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <!-- Like → POST /api/me/ratings { id, value: 1 } -->
+        <button class="btn-icon" aria-label="Like this title">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11v9H4v-9h3Zm4-7 1 1-1 5h6a2 2 0 0 1 2 2v2l-3 7H9V11l2-7Z"/></svg>
+        </button>
+        <!-- Share → opens share sheet. API: GET /api/content/{id}/share -->
+        <button class="btn-icon" aria-label="Share">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 13.5 15.4 17M15.4 7 8.6 10.5"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Tabs + body -->
+  <section class="detail-body">
+    <div class="detail-tabs">
+      <div class="detail-tab is-active" data-tab="episodes">Episodes</div>
+      <div class="detail-tab" data-tab="trailers">Trailers &amp; More</div>
+      <div class="detail-tab" data-tab="similar">More Like This</div>
+      <div class="detail-tab" data-tab="about">About</div>
+    </div>
+
+    <!-- Panel: Episode list. API: GET /api/content/{id}/episodes?season= -->
+    <div class="tab-panel" id="panel-episodes">
+      <div class="season-select">
+        <h3>Season 1</h3>
+        <select class="filter-select"><option>Season 1</option><option>Season 2</option></select>
+      </div>
+      <div id="episodes"></div>
+    </div>
+
+    <!-- Panel: Trailers & extras. API: GET /api/content/{id}/extras -->
+    <div class="tab-panel" id="panel-trailers" hidden>
+      <div class="poster-grid" style="padding:0;">
+        <!-- DUMMY trailers — backend will replace -->
+        <a class="poster" href="#"><div class="poster__art"></div><div class="poster__body"><div class="poster__title">Official Trailer</div><div class="poster__meta">2 min 14 sec</div></div></a>
+        <a class="poster" href="#"><div class="poster__art"></div><div class="poster__body"><div class="poster__title">Behind the Scenes</div><div class="poster__meta">5 min 02 sec</div></div></a>
+        <a class="poster" href="#"><div class="poster__art"></div><div class="poster__body"><div class="poster__title">Cast Interview</div><div class="poster__meta">8 min 41 sec</div></div></a>
+      </div>
+    </div>
+
+    <!-- Panel: Related — API: GET /api/content/{id}/related -->
+    <div class="tab-panel" id="panel-similar" hidden>
+      <div class="poster-grid" id="related" style="padding:0;"></div>
+    </div>
+
+    <!-- Panel: About — API: GET /api/content/{id} (same payload) -->
+    <div class="tab-panel" id="panel-about" hidden>
+      <div class="about-grid">
+        <div>
+          <h4>About</h4>
+          <p>An eight-part original from Hope Stream, shot on location across Kolkata and the Sundarbans. Premiered to record-breaking weekend viewership.</p>
+          <h4>Awards</h4>
+          <p>Winner — Best Drama Series, National Streaming Awards 2026. Nominated — Best Director, Best Lead Performance.</p>
+        </div>
+        <div>
+          <h4>Languages</h4><p>English, Hindi, Bengali, Tamil, Telugu</p>
+          <h4>Subtitles</h4><p>10 languages</p>
+          <h4>Audio</h4><p>Dolby Atmos 5.1</p>
+          <h4>Maturity Rating</h4><p>U/A 16+ — Violence, mature themes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Footer -->
+  <div id="layoutFooter"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/detail.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderNav("home", "../");
+      renderFooter("../");
+      initDetail();
+    });
+  </script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

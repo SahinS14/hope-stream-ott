@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Redeem Code — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+  <link rel="stylesheet" href="../css/plans.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body data-plans="redeem">
+  <div id="layoutNav"></div>
+
+  <main class="plans-page">
+    <div class="confirm-card" style="background:#13192a;">
+      <h1 style="font-size:26px;margin:0 0 8px;">Redeem your code</h1>
+      <p class="sub" style="margin-bottom:20px;">Enter the code from your gift card or promotional offer.</p>
+
+      <!-- API: POST /api/billing/redeem { code } -->
+      <form id="redeemForm" novalidate style="display:flex;flex-direction:column;gap:14px;text-align:left;">
+        <div>
+          <label style="color:#8a8a8a;font-size:13px;display:block;margin-bottom:6px;">Gift / promo code</label>
+          <input name="code" type="text" placeholder="HOPE-XXXX-XXXX"
+                 style="width:100%;background:#1a1f2b;border:0;color:#fff;padding:14px;border-radius:4px;font-size:16px;letter-spacing:2px;text-transform:uppercase;" />
+        </div>
+        <button type="submit" class="btn-solid" style="margin-top:6px;">Redeem</button>
+        <div id="redeemMsg" style="color:#e87c03;font-size:13px;min-height:18px;"></div>
+      </form>
+
+      <p style="margin-top:18px;color:#8a8a8a;font-size:13px;">
+        Need a code? <a href="gift-cards.html" style="color:var(--brand);">Buy a gift card</a>.
+      </p>
+    </div>
+  </main>
+
+  <div id="layoutFooter"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/plans.js"></script>
+  <script>renderNav("home","../"); renderFooter("../");</script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Account — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/home.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body data-account="account">
+  <div id="layoutNav"></div>
+
+  <main class="account-page">
+    <header class="account-head">
+      <div>
+        <h1>Account</h1>
+        <span class="member-since">Member since June 2024 · arnab@example.com</span>
+      </div>
+      <a class="btn-ghost" href="login.html">Sign out of all devices</a>
+    </header>
+
+    <!-- MEMBERSHIP & BILLING — API: GET /api/billing/summary -->
+    <section class="acc-section">
+      <h2>Membership &amp; Billing</h2>
+      <div class="acc-rows">
+        <div class="row row--split"><strong>arnab@example.com</strong><a href="profile-edit.html?id=p1" class="inline-link">Change email</a></div>
+        <div class="row"><span class="muted">Password: •••••••••••</span></div>
+        <div class="row"><span class="muted">Phone: +91 98xxx xxxxx</span></div>
+      </div>
+      <div class="acc-links">
+        <a href="profile-edit.html?id=p1">Change account email</a>
+        <a href="reset-password.html">Change password</a>
+        <a href="profile-edit.html?id=p1">Add a phone number</a>
+      </div>
+    </section>
+
+    <!-- PLAN -->
+    <section class="acc-section">
+      <h2>Plan Details</h2>
+      <div class="acc-rows">
+        <div class="row"><strong>Premium</strong><span class="plan-badge">4K + HDR</span></div>
+        <div class="row"><span class="muted">₹649 / month · Next billing date: 25 July 2026</span></div>
+      </div>
+      <div class="acc-links">
+        <a href="plans.html">Change plan</a>
+        <a href="billing-history.html">View billing details</a>
+      </div>
+    </section>
+
+    <!-- PAYMENT -->
+    <section class="acc-section">
+      <h2>Payment</h2>
+      <div class="acc-rows">
+        <div class="row">
+          <svg width="28" height="20" viewBox="0 0 32 20" fill="none"><rect width="32" height="20" rx="3" fill="#1A1F71"/><text x="16" y="14" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">VISA</text></svg>
+          <strong>•••• 4242</strong><span class="muted">Expires 04/28</span>
+        </div>
+      </div>
+      <div class="acc-links">
+        <a href="payment-methods.html">Manage payment info</a>
+        <a href="billing-history.html">Billing history</a>
+        <a href="redeem.html">Redeem gift card</a>
+      </div>
+    </section>
+
+    <!-- PROFILES -->
+    <section class="acc-section">
+      <h2>Profile &amp; Parental</h2>
+      <div class="acc-rows acc-rows--profiles">
+        <div class="row-card">
+          <div class="rc-avatar">AR</div>
+          <div class="rc-body">
+            <div class="rc-title">Arnab <span class="tag-current">Primary</span></div>
+            <div class="rc-meta">Maturity: All Maturity Ratings</div>
+          </div>
+          <div class="rc-action"><a href="profile-edit.html?id=p1">Edit</a></div>
+        </div>
+        <div class="row-card">
+          <div class="rc-avatar rc-avatar--red">PR</div>
+          <div class="rc-body">
+            <div class="rc-title">Priya</div>
+            <div class="rc-meta">PIN required · Maturity: 16+</div>
+          </div>
+          <div class="rc-action"><a href="profile-edit.html?id=p2">Edit</a></div>
+        </div>
+        <div class="row-card">
+          <div class="rc-avatar rc-avatar--blue">LA</div>
+          <div class="rc-body">
+            <div class="rc-title">Little A <span class="tag-current tag-current--kids">Kids</span></div>
+            <div class="rc-meta">Maturity: 12 and under</div>
+          </div>
+          <div class="rc-action"><a href="profile-edit.html?id=p4">Edit</a></div>
+        </div>
+      </div>
+      <div class="acc-links">
+        <a href="profile-manage.html">Manage profiles</a>
+        <a href="parental-controls.html">Parental controls</a>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="acc-section">
+      <h2>Settings</h2>
+      <div class="acc-rows">
+        <div class="row"><span class="muted">Test participation: On</span></div>
+        <div class="row"><span class="muted">Subtitle appearance: Default</span></div>
+        <div class="row"><span class="muted">Playback: HD on, Autoplay on</span></div>
+        <div class="row"><span class="muted">Notifications: Email + Push</span></div>
+      </div>
+      <div class="acc-links">
+        <a href="devices.html">Recent device streaming activity</a>
+        <a href="notifications.html">Notification settings</a>
+        <a href="watch-history.html">Viewing activity</a>
+        <a href="help-center.html">Download your information</a>
+        <a href="cancel-membership.html">Delete account</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="layoutFooter"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/account.js"></script>
+  <script>renderNav("home","../"); renderFooter("../");</script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

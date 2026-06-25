@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Billing History — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+  <link rel="stylesheet" href="../css/plans.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body>
+  <div id="layoutNav"></div>
+
+  <main class="plans-page">
+    <h1>Billing History</h1>
+    <p class="sub">All invoices and payments on your account. <a href="#" style="color:var(--brand);">Download all (PDF)</a></p>
+
+    <!-- API: GET /api/billing/history -> [{ id, date, desc, amount, status, invoiceUrl }] -->
+    <table class="bill-table">
+      <thead>
+        <tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th><th>Invoice</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>25 Jun 2026</td>
+          <td>Premium plan · Monthly</td>
+          <td>₹649.00</td>
+          <td><span class="status-pill is-paid">Paid</span></td>
+          <td><a href="#">Download</a></td>
+        </tr>
+        <tr>
+          <td>25 May 2026</td><td>Premium plan · Monthly</td><td>₹649.00</td>
+          <td><span class="status-pill is-paid">Paid</span></td>
+          <td><a href="#">Download</a></td>
+        </tr>
+        <tr>
+          <td>25 Apr 2026</td><td>Premium plan · Monthly</td><td>₹649.00</td>
+          <td><span class="status-pill is-paid">Paid</span></td>
+          <td><a href="#">Download</a></td>
+        </tr>
+        <tr>
+          <td>10 Apr 2026</td><td>Gift card redemption (−)</td><td>−₹500.00</td>
+          <td><span class="status-pill is-refund">Credit</span></td>
+          <td><a href="#">Download</a></td>
+        </tr>
+        <tr>
+          <td>25 Mar 2026</td><td>Premium plan · Monthly</td><td>₹649.00</td>
+          <td><span class="status-pill is-failed">Failed</span></td>
+          <td><a href="#">Retry</a></td>
+        </tr>
+        <tr>
+          <td>25 Mar 2026</td><td>Premium plan · Monthly (retry)</td><td>₹649.00</td>
+          <td><span class="status-pill is-paid">Paid</span></td>
+          <td><a href="#">Download</a></td>
+        </tr>
+        <tr>
+          <td>25 Feb 2026</td><td>Standard → Premium upgrade</td><td>₹200.00</td>
+          <td><span class="status-pill is-paid">Paid</span></td>
+          <td><a href="#">Download</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:24px;color:#8a8a8a;font-size:13px;">
+      Need a GST invoice? <a href="#" style="color:var(--brand);">Add your business GSTIN</a> and we'll issue compliant invoices on future bills.
+    </p>
+  </main>
+
+  <div id="layoutFooter"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>renderNav("home","../"); renderFooter("../");</script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

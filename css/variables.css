@@ -1,0 +1,80 @@
+/* ============================================================
+   HOPE STREAM — DESIGN TOKENS
+   All colors derived from the Kolkata Nurture Foundation logo.
+   Approved in Phase 1. DO NOT introduce ad-hoc colors anywhere
+   else — only reference these variables.
+   ============================================================ */
+
+:root {
+  /* ---------- CORE SURFACES (dark shell, Netflix/Hotstar parity) ---------- */
+  --color-bg:              #0B1622;   /* page background — navy pushed near-black */
+  --color-bg-elevated:     #13212E;   /* cards, modals, dropdowns */
+  --color-bg-overlay:      #0A1420;   /* hero gradient base */
+  --color-surface-hover:   #1C2D3E;   /* row hover, tile hover */
+
+  /* ---------- BRAND ---------- */
+  --color-primary:         #F2A81D;   /* Hope Amber — primary CTA, play button, focus */
+  --color-primary-hover:   #FFC447;   /* lighter amber for hover */
+  --color-primary-press:   #D08F0F;   /* pressed state */
+  --color-on-primary:      #0B1622;   /* text on amber buttons */
+
+  --color-secondary:       #13315C;   /* Deep Navy — secondary buttons, badges */
+  --color-secondary-hover: #1B447D;   /* secondary hover */
+  --color-on-secondary:    #FFFFFF;   /* text on navy */
+
+  /* ---------- ACCENTS (mosaic — used ONLY on genre/tags, never chrome) ---------- */
+  --color-accent-red:      #D8372B;   /* LIVE / urgent */
+  --color-accent-magenta:  #D63A7A;   /* trending */
+  --color-accent-teal:     #5BA7C4;   /* kids / family */
+  --color-accent-royal:    #2E63B5;   /* originals */
+  --color-accent-olive:    #A8A53B;   /* documentary */
+
+  /* ---------- TEXT ---------- */
+  --color-text-primary:    #FFFFFF;   /* headings, body on dark */
+  --color-text-secondary:  #B8C2CC;   /* metadata, descriptions */
+  --color-text-muted:      #7A8893;   /* timestamps, footer */
+  --color-text-disabled:   #4A5765;   /* disabled controls */
+
+  /* ---------- BORDERS ---------- */
+  --color-border:          #1F2E3D;   /* default divider */
+  --color-border-strong:   #2A3D52;   /* card outline on hover */
+
+  /* ---------- FEEDBACK ---------- */
+  --color-success:         #2BB673;
+  --color-warning:         #F2A81D;   /* reuses brand amber */
+  --color-error:           #D8372B;   /* reuses mosaic red */
+  --color-info:            #5BA7C4;
+
+  /* ---------- GRADIENTS (hero/cta/splash) ---------- */
+  --gradient-hero-fade:    linear-gradient(180deg, transparent 0%, rgba(11,22,34,0.65) 55%, #0B1622 100%);
+  --gradient-hero-side:    linear-gradient(90deg, #0B1622 0%, rgba(11,22,34,0.85) 35%, transparent 75%);
+  --gradient-primary-cta:  linear-gradient(135deg, #F2A81D 0%, #FFC447 100%);
+  --gradient-mosaic:       linear-gradient(135deg,#D8372B,#D63A7A,#2E63B5,#5BA7C4,#A8A53B,#F2A81D);
+
+  /* ---------- ELEVATION ---------- */
+  --shadow-card:           0 4px 12px rgba(0,0,0,0.4);
+  --shadow-card-hover:     0 12px 32px rgba(0,0,0,0.6);
+  --shadow-modal:          0 24px 64px rgba(0,0,0,0.7);
+  --ring-focus:            0 0 0 2px var(--color-primary);
+
+  /* ---------- RADIUS ---------- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* ---------- LAYOUT ---------- */
+  --nav-height: 68px;
+  --content-pad-x: 4vw;          /* matches Netflix row padding */
+  --row-gap: 0.4rem;             /* gap between tiles in a carousel */
+
+  /* ---------- MOTION ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 450ms;
+
+  /* ---------- TYPOGRAPHY ---------- */
+  --font-sans: "Helvetica Neue", Arial, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Helvetica Neue", Arial, sans-serif;
+}

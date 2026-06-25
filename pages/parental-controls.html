@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parental Controls — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body data-account="parental">
+  <div id="layoutNav"></div>
+
+  <main class="account-page">
+    <header class="account-head">
+      <div>
+        <h1>Parental Controls</h1>
+        <span class="member-since">For profile: Priya · Set a PIN and restrict by maturity rating.</span>
+      </div>
+    </header>
+
+    <!-- API: PUT /api/profiles/:id/parental  body: { pin, maxRating } -->
+    <form id="parentalForm" class="pc-wrap">
+      <h2 style="font-size:20px;color:#fff;font-weight:400;margin:6px 0 4px;">Profile Lock</h2>
+      <p style="color:#8a8a8a;font-size:14px;margin:0;">Require a 4-digit PIN to access this profile.</p>
+
+      <div class="pin-row" id="pinRow" role="group" aria-label="4-digit PIN">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 1" />
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+      </div>
+
+      <h2 style="font-size:20px;color:#fff;font-weight:400;margin:30px 0 4px;">Viewing Restrictions</h2>
+      <p style="color:#8a8a8a;font-size:14px;margin:0;">Allow this profile to watch titles rated up to:</p>
+
+      <div class="maturity-grid">
+        <div class="maturity-tile is-on"><strong>U</strong><span>All ages</span></div>
+        <div class="maturity-tile is-on"><strong>7+</strong><span>Mild themes</span></div>
+        <div class="maturity-tile is-on"><strong>13+</strong><span>Some intense</span></div>
+        <div class="maturity-tile"><strong>16+</strong><span>Mature</span></div>
+        <div class="maturity-tile"><strong>18+</strong><span>Adults only</span></div>
+      </div>
+
+      <h2 style="font-size:20px;color:#fff;font-weight:400;margin:30px 0 4px;">Title Restrictions</h2>
+      <p style="color:#8a8a8a;font-size:14px;margin:0 0 12px;">Block specific titles from being shown on this profile.</p>
+      <input type="text" placeholder="Search by title" style="width:100%;max-width:420px;background:#2a2f3c;border:0;color:#fff;padding:10px 12px;border-radius:2px;font-size:15px;" />
+
+      <div class="profile-actions">
+        <button type="submit" class="btn-solid">Save</button>
+        <a class="btn-ghost" href="account.html">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <div id="layoutFooter"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/account.js"></script>
+  <script>renderNav("home","../"); renderFooter("../");</script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

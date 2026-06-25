@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Browse — Hope Stream</title>
+  <meta name="description" content="Browse every movie, series and original on Hope Stream by genre, language and more." />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/home.css" />
+  <link rel="stylesheet" href="../css/browse.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body>
+  <!-- SECTION: Top nav (injected by shared.js) -->
+  <div id="layoutNav"></div>
+
+  <!-- SECTION: Page heading + sort -->
+  <header class="page-head">
+    <div>
+      <h1 class="page-head__title" id="pageTitle">Browse</h1>
+      <p class="page-head__sub" id="pageSub">Every title on Hope Stream, in one place.</p>
+    </div>
+    <!-- Sort dropdown — controls grid order; API: ?sort= -->
+    <select class="filter-select" id="sort" aria-label="Sort by">
+      <option value="suggested">Suggested for you</option>
+      <option value="az">A–Z</option>
+      <option value="new">Newest first</option>
+      <option value="rating">Top rated</option>
+    </select>
+  </header>
+
+  <!-- SECTION: Genre filter pills — API: GET /api/genres -->
+  <div class="filters" id="filters">
+    <button class="filter-pill is-active" data-genre="all">All</button>
+    <button class="filter-pill" data-genre="drama">Drama</button>
+    <button class="filter-pill" data-genre="thriller">Thriller</button>
+    <button class="filter-pill" data-genre="comedy">Comedy</button>
+    <button class="filter-pill" data-genre="romance">Romance</button>
+    <button class="filter-pill" data-genre="action">Action</button>
+    <button class="filter-pill" data-genre="documentary">Documentary</button>
+    <button class="filter-pill" data-genre="sports">Sports</button>
+    <button class="filter-pill" data-genre="animation">Animation</button>
+    <button class="filter-pill" data-genre="mystery">Mystery</button>
+  </div>
+
+  <!-- SECTION: Poster grid — populated by browse.js
+       API: GET /api/browse?type=&genre=&sort=&page= -->
+  <main class="poster-grid" id="grid"></main>
+
+  <!-- SECTION: Footer (injected by shared.js) -->
+  <div id="layoutFooter"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/browse.js"></script>
+  <script>
+    // Page bootstrap: pick the right title from ?type= and render
+    document.addEventListener("DOMContentLoaded", () => {
+      const type = qs("type");
+      const titles = { series:"TV Shows", movie:"Movies", kids:"Hope Kids", live:"Live & Sports" };
+      const subs   = {
+        series:"Binge-worthy series, originals and limited dramas.",
+        movie: "Blockbusters, classics and award-winning films.",
+        kids:  "Safe, fun shows for every age.",
+        live:  "Live games and tournaments, all in one place."
+      };
+      if (type && titles[type]) {
+        document.getElementById("pageTitle").textContent = titles[type];
+        document.getElementById("pageSub").textContent   = subs[type];
+      }
+      renderNav(type==="series"?"tv":type==="movie"?"movies":type==="kids"?"kids":"home", "../");
+      renderFooter("../");
+
+      let items = allItems();
+      if (type === "series") items = items.filter(i => i.type === "series");
+      if (type === "movie")  items = items.filter(i => i.type === "movie");
+      if (type === "kids")   items = items.filter(i => i.type === "kids");
+      if (type === "live")   items = items.filter(i => i.type === "live");
+      renderGrid(items);
+      wireFilters(items);
+    });
+  </script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

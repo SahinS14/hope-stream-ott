@@ -1,0 +1,112 @@
+/* ============================================================
+   HOPE STREAM — BROWSE / SEARCH / CATEGORY / NEW-RELEASES
+   Grid of poster tiles + filter bar. Same layout primitives
+   Netflix uses on its category and browse-by-language pages.
+   ============================================================ */
+
+/* ---------- PAGE HEAD (under nav, above grid) ---------- */
+.page-head {
+  padding: calc(var(--nav-height) + 2rem) var(--content-pad-x) 1rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
+  justify-content: space-between;
+}
+.page-head__title {
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  font-weight: 800;
+}
+.page-head__sub {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem; margin-top: 0.25rem;
+}
+
+/* ---------- FILTER BAR ---------- */
+.filters {
+  display: flex; flex-wrap: wrap; gap: 0.6rem;
+  padding: 0 var(--content-pad-x) 1.2rem;
+}
+.filter-pill {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem; color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+.filter-pill:hover { color: var(--color-text-primary); border-color: var(--color-primary); }
+.filter-pill.is-active {
+  background: var(--color-primary); color: var(--color-on-primary);
+  border-color: var(--color-primary); font-weight: 700;
+}
+.filter-select {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-strong);
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+}
+
+/* ---------- POSTER GRID ---------- */
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.2rem 1rem;
+  padding: 0 var(--content-pad-x) 4rem;
+}
+.poster {
+  display: block;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-bg-elevated);
+  color: inherit;
+  transition: transform var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out);
+  position: relative;
+}
+.poster:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+.poster__art {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background: var(--gradient-mosaic);
+}
+.poster__badges {
+  position: absolute; top: 0.5rem; left: 0.5rem;
+  display: flex; gap: 0.3rem;
+}
+.poster__body { padding: 0.6rem 0.7rem 0.85rem; }
+.poster__title { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.15rem; }
+.poster__meta  { font-size: 0.74rem; color: var(--color-text-secondary); }
+.poster__genre { font-size: 0.74rem; color: var(--color-text-muted); margin-top: 0.1rem; }
+
+/* ---------- EMPTY STATE ---------- */
+.empty {
+  text-align: center; padding: 4rem var(--content-pad-x);
+  color: var(--color-text-secondary);
+}
+.empty h3 { font-size: 1.4rem; color: var(--color-text-primary); margin-bottom: 0.5rem; }
+
+/* ---------- SEARCH BAR (search.html) ---------- */
+.search-hero {
+  padding: calc(var(--nav-height) + 2rem) var(--content-pad-x) 1rem;
+}
+.search-hero__input {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  font-size: 1.1rem; color: var(--color-text-primary);
+  outline: none;
+}
+.search-hero__input:focus { border-color: var(--color-primary); }
+.search-hero__hint {
+  margin-top: 0.6rem; color: var(--color-text-muted); font-size: 0.85rem;
+}
+
+/* ---------- LAYOUT SLOT (where nav/footer get injected) ---------- */
+#layoutNav, #layoutFooter { display: block; }

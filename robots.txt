@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /pages/account
+Disallow: /pages/checkout
+Disallow: /pages/billing-history
+Disallow: /pages/payment-methods
+Disallow: /pages/devices
+Disallow: /pages/parental-controls
+Disallow: /pages/profile-
+Disallow: /pages/oauth-callback
+Disallow: /pages/reset-password
+Disallow: /pages/verify-email
+
+Sitemap: /sitemap.xml

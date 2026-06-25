@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verify Email — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body data-auth="verify">
+  <div class="auth-shell">
+    <div class="auth-top">
+      <a class="nav__logo" href="../index.html">HOPE<span>STREAM</span></a>
+      <a class="auth-help" href="login.html">Sign In</a>
+    </div>
+
+    <main class="auth-main">
+      <section class="auth-card state-card">
+        <div class="state-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+        </div>
+        <h1>Verify your email</h1>
+        <p class="lead">We sent a 6-digit code to your email. Enter it below to activate your account.</p>
+
+        <div class="otp-row" id="otpRow" role="group" aria-label="One-time code">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 1" />
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+        </div>
+
+        <p class="auth-switch">
+          Didn’t get the code?
+          <button id="resendBtn" type="button" disabled
+                  style="background:none;border:0;color:#fff;font-weight:600;cursor:pointer;">
+            Resend<span id="resendCd"> (30s)</span>
+          </button>
+        </p>
+
+        <p class="auth-fineprint">Wrong address? <a href="signup.html">Use a different email</a>.</p>
+      </section>
+    </main>
+
+    <footer class="auth-foot"><a href="#">Terms</a>·<a href="#">Privacy</a>·<a href="#">Help Center</a></footer>
+  </div>
+  <script src="../js/auth.js"></script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

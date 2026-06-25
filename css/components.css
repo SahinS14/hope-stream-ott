@@ -1,0 +1,241 @@
+/* ============================================================
+   HOPE STREAM — REUSABLE COMPONENTS
+   Buttons, badges, tags, tiles, carousels, skeletons.
+   Used across every page. Netflix/Hotstar parity for sizing
+   and interaction; only colors swapped to brand tokens.
+   ============================================================ */
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  transition: background-color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out),
+              opacity var(--dur-fast) var(--ease-out);
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.btn-primary:hover { background: var(--color-primary-hover); }
+
+.btn-secondary {
+  background: rgba(110, 130, 150, 0.55);
+  color: var(--color-text-primary);
+  backdrop-filter: blur(6px);
+}
+.btn-secondary:hover { background: rgba(110, 130, 150, 0.75); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-strong);
+}
+.btn-ghost:hover { background: var(--color-surface-hover); }
+
+.btn-icon {
+  width: 42px; height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.5);
+  background: rgba(11,22,34,0.55);
+  color: var(--color-text-primary);
+}
+.btn-icon:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+/* ---------- BADGES & TAGS ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius-sm);
+}
+.badge-live      { background: var(--color-accent-red); color: #fff; }
+.badge-live::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: #fff; animation: live-pulse 1.4s var(--ease-out) infinite;
+}
+.badge-new       { background: var(--color-primary); color: var(--color-on-primary); }
+.badge-original  { background: var(--color-accent-royal); color: #fff; }
+.badge-trending  { background: var(--color-accent-magenta); color: #fff; }
+.badge-kids      { background: var(--color-accent-teal); color: var(--color-on-primary); }
+.badge-doc       { background: var(--color-accent-olive); color: var(--color-on-primary); }
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.25; }
+}
+
+/* ---------- TILE / CARD (carousel item, Netflix landscape style) ---------- */
+.tile {
+  position: relative;
+  flex: 0 0 auto;
+  width: 280px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out),
+              z-index 0s linear var(--dur-base);
+}
+.tile:hover {
+  transform: scale(1.08);
+  box-shadow: var(--shadow-card-hover);
+  z-index: 5;
+  transition-delay: 0s;
+}
+.tile__art {
+  position: absolute; inset: 0;
+  background: var(--gradient-mosaic);
+  background-size: 200% 200%;
+  background-position: center;
+}
+.tile__overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.85) 100%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0.75rem 0.9rem;
+}
+.tile__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+}
+.tile__meta {
+  display: flex; gap: 0.5rem; align-items: center;
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+}
+.tile__badges {
+  position: absolute; top: 0.5rem; left: 0.5rem;
+  display: flex; gap: 0.3rem;
+}
+
+/* Top-10 ranked tile variant (Netflix style) */
+.tile-rank {
+  display: flex; align-items: center;
+  flex: 0 0 auto;
+  width: 360px;
+  cursor: pointer;
+}
+.tile-rank__num {
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 11vw, 9rem);
+  font-weight: 900;
+  line-height: 0.9;
+  color: var(--color-bg);
+  -webkit-text-stroke: 2px var(--color-text-muted);
+  margin-right: -1.5rem;
+  transition: color var(--dur-base) var(--ease-out),
+              -webkit-text-stroke-color var(--dur-base) var(--ease-out);
+}
+.tile-rank:hover .tile-rank__num {
+  color: var(--color-primary);
+  -webkit-text-stroke-color: var(--color-primary);
+}
+.tile-rank__art {
+  position: relative;
+  width: 180px;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--gradient-mosaic);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.tile-rank:hover .tile-rank__art { transform: scale(1.05); }
+
+/* ---------- CAROUSEL ROW ---------- */
+.row {
+  position: relative;
+  padding: 1.2rem 0 1.6rem;
+}
+.row__header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 0 var(--content-pad-x);
+  margin-bottom: 0.7rem;
+}
+.row__title {
+  font-size: clamp(1.05rem, 1.4vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.row__see-all {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out), color var(--dur-fast);
+}
+.row:hover .row__see-all { opacity: 1; }
+.row__see-all:hover { color: var(--color-primary); }
+
+.row__viewport {
+  position: relative;
+  overflow: hidden;
+  padding: 0 var(--content-pad-x);
+}
+.row__track {
+  display: flex;
+  gap: var(--row-gap);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 2.5rem 0; /* vertical breathing room so scaled tile is not clipped */
+  margin: -2.5rem 0;
+}
+
+/* Arrow buttons that slide a row (Netflix style) */
+.row__arrow {
+  position: absolute; top: 50%;
+  transform: translateY(-50%);
+  width: 4vw; min-width: 36px;
+  height: 60%;
+  background: rgba(11,22,34,0.6);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  z-index: 6;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out), background var(--dur-fast);
+}
+.row:hover .row__arrow { opacity: 1; }
+.row__arrow:hover { background: rgba(11,22,34,0.85); color: var(--color-primary); }
+.row__arrow--left  { left: 0;  border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.row__arrow--right { right: 0; border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+
+/* ---------- SKELETON LOADER ---------- */
+.skeleton {
+  background: linear-gradient(90deg,
+    var(--color-bg-elevated) 0%,
+    var(--color-surface-hover) 50%,
+    var(--color-bg-elevated) 100%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s linear infinite;
+  border-radius: var(--radius-md);
+}
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ---------- ICON (inline SVG sizing) ---------- */
+.icon { width: 1.1em; height: 1.1em; flex-shrink: 0; }
+.icon-lg { width: 1.4em; height: 1.4em; }

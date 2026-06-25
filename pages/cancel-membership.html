@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cancel Membership — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+  <link rel="stylesheet" href="../css/plans.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body data-plans="cancel">
+  <div id="layoutNav"></div>
+
+  <main class="plans-page">
+    <div class="cancel-wrap">
+      <!-- Step 1: reason form -->
+      <div id="cancelStep1" class="cancel-card">
+        <p class="big">We're sorry to see you go.</p>
+        <p class="info">You'll continue to have access to Hope Stream until <strong>25 July 2026</strong>. After that, your membership will end.</p>
+
+        <form id="cancelForm">
+          <p style="color:#fff;text-align:left;margin:24px 0 0;font-weight:600;">Help us improve — why are you cancelling?</p>
+          <div class="cancel-reasons">
+            <label><input type="radio" name="reason" value="cost" /> Too expensive</label>
+            <label><input type="radio" name="reason" value="content" /> Not enough content I enjoy</label>
+            <label><input type="radio" name="reason" value="watching" /> I'm not watching enough</label>
+            <label><input type="radio" name="reason" value="quality" /> Quality / playback issues</label>
+            <label><input type="radio" name="reason" value="other" /> Other</label>
+          </div>
+
+          <div style="background:rgba(242,168,29,.08);border:1px solid var(--brand);border-radius:6px;padding:16px;text-align:left;margin:18px 0;">
+            <strong style="color:var(--brand);">Wait — try Mobile plan for ₹149/month?</strong>
+            <p style="margin:6px 0 12px;color:#cfd6e1;font-size:14px;">Keep watching on the go for less than half the price.</p>
+            <a href="plans.html" class="btn-solid" style="padding:8px 16px;font-size:13px;">Switch Plan Instead</a>
+          </div>
+
+          <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;">
+            <a href="account.html" class="btn-solid">Keep My Membership</a>
+            <button type="submit" class="btn-ghost">Finish Cancellation</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Step 2: confirmation -->
+      <div id="cancelStep2" class="cancel-card" hidden>
+        <div class="ico" style="width:64px;height:64px;border-radius:50%;background:rgba(232,124,3,.12);color:#e87c03;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16v.01"/></svg>
+        </div>
+        <p class="big">Your cancellation is scheduled.</p>
+        <p class="info">Your membership will end on <strong>25 July 2026</strong>. You can restart anytime before then to keep your watch history.</p>
+        <div style="display:flex;gap:10px;justify-content:center;">
+          <a href="account.html" class="btn-solid">Back to Account</a>
+          <a href="plans.html" class="btn-ghost">Restart Membership</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="layoutFooter"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/plans.js"></script>
+  <script>renderNav("home","../"); renderFooter("../");</script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

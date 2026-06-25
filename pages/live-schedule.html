@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Schedule — Hope Stream Sports</title>
+  <meta name="description" content="The week ahead in live sport on Hope Stream — cricket, football, tennis, motorsport and more." />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/home.css" />
+  <link rel="stylesheet" href="../css/browse.css" />
+  <link rel="stylesheet" href="../css/live.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body>
+  <!-- SECTION: Top nav -->
+  <div id="layoutNav"></div>
+
+  <!-- SECTION: Heading -->
+  <header class="page-head">
+    <div>
+      <h1 class="page-head__title">Live Schedule</h1>
+      <p class="page-head__sub">The week ahead in live sport — pick a day to see what's on.</p>
+    </div>
+  </header>
+
+  <!-- SECTION: Day picker — 7 days from today. Populated by live.js -->
+  <div class="day-picker" id="dayPicker" role="tablist" aria-label="Schedule day"></div>
+
+  <!-- SECTION: Event list — API: GET /api/live/schedule?date=YYYY-MM-DD -->
+  <main class="schedule" id="schedule"></main>
+
+  <!-- SECTION: Footer -->
+  <div id="layoutFooter"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/live.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderNav("sports", "../");
+      renderFooter("../");
+      initLive();
+    });
+  </script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>

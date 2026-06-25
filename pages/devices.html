@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recent Devices — Hope Stream</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+  <link rel="stylesheet" href="../css/polish.css" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0B1622" />
+</head>
+<body data-account="devices">
+  <div id="layoutNav"></div>
+
+  <main class="account-page">
+    <header class="account-head">
+      <div>
+        <h1>Recent Device Streaming Activity</h1>
+        <span class="member-since">If you don't recognize a device, sign it out and change your password.</span>
+      </div>
+      <button class="btn-ghost" id="signOutAll">Sign out of all devices</button>
+    </header>
+
+    <!-- API: GET /api/devices  -> [{ id, name, type, location, lastActive, current }] -->
+    <div class="devices-list">
+      <div class="row-card">
+        <div class="device-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="rc-body">
+          <div class="rc-title">Chrome on macOS <span class="tag-current">This device</span></div>
+          <div class="rc-meta">Kolkata, IN · Active now</div>
+        </div>
+        <div class="rc-action"><span class="rc-meta">—</span></div>
+      </div>
+
+      <div class="row-card">
+        <div class="device-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        </div>
+        <div class="rc-body">
+          <div class="rc-title">iPhone 15 · Hope Stream iOS</div>
+          <div class="rc-meta">Mumbai, IN · 2 hours ago · Watched "Echoes of Tomorrow"</div>
+        </div>
+        <div class="rc-action"><a href="#" data-signout="d2">Sign out</a></div>
+      </div>
+
+      <div class="row-card">
+        <div class="device-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="rc-body">
+          <div class="rc-title">Samsung Smart TV (Tizen)</div>
+          <div class="rc-meta">Kolkata, IN · Yesterday · Watched "Premier League Live"</div>
+        </div>
+        <div class="rc-action"><a href="#" data-signout="d3">Sign out</a></div>
+      </div>
+
+      <div class="row-card">
+        <div class="device-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H4z"/><path d="M2 20h20"/></svg>
+        </div>
+        <div class="rc-body">
+          <div class="rc-title">Fire TV Stick</div>
+          <div class="rc-meta">Delhi, IN · 3 days ago</div>
+        </div>
+        <div class="rc-action"><a href="#" data-signout="d4">Sign out</a></div>
+      </div>
+
+      <div class="row-card">
+        <div class="device-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>
+        </div>
+        <div class="rc-body">
+          <div class="rc-title">Android · Pixel 8</div>
+          <div class="rc-meta">Bengaluru, IN · 1 week ago</div>
+        </div>
+        <div class="rc-action"><a href="#" data-signout="d5">Sign out</a></div>
+      </div>
+    </div>
+
+    <p style="margin-top:30px;color:#8a8a8a;font-size:13px;">
+      Showing devices active in the last 90 days. Your Premium plan allows streaming on up to 4 devices simultaneously.
+    </p>
+  </main>
+
+  <div id="layoutFooter"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/account.js"></script>
+  <script>renderNav("home","../"); renderFooter("../");</script>
+  <script src="../js/polish.js" defer></script>
+</body>
+</html>
